@@ -1,0 +1,22 @@
+{
+  "name": "root-dent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": ["frontend", "worker", "shared"],
+  "scripts": {
+    "dev:frontend": "npm run dev -w frontend",
+    "dev:worker": "wrangler dev",
+    "build": "npm run build -w frontend",
+    "deploy": "npm run build && wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply root-dent-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply root-dent-db --remote",
+    "typecheck": "npm run typecheck -w frontend && npm run typecheck -w worker",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "wrangler": "^3.90.0"
+  }
+}
